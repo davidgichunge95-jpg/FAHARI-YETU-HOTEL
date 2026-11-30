@@ -851,7 +851,10 @@ function updateCalculator() {
   const breakfast = $("breakfast").checked
     ? BREAKFAST_PRICE * guests * nights : 0;
 
-  const extras = extraBed + breakfast;
+const lunch = $("lunch").checked ? 800 * guests * nights : 0;
+const laundry = $("laundry").checked ? 300 * guests * nights : 0;
+const airportPickup = $("airportPickup").checked ? 1500 : 0;
+const extras = extraBed + breakfast + lunch + laundry + airportPickup;
 
   $("summaryRoom").textContent = type || "Not selected";
   $("pricePerNight").textContent = money(rate);
@@ -1254,7 +1257,7 @@ function resetBooking() {
   $(id).addEventListener("change", calculateNights);
 });
 
-["roomType","numberRooms","guests","extraBed","breakfast"].forEach(id => {
+ ["roomType","numberRooms","guests","extraBed","breakfast","lunch","laundry","airportPickup"].forEach(id => {
   $(id).addEventListener("change", () => {
     updateCalculator();
     if (id === "roomType" || id === "numberRooms") updateAvailableRooms();
