@@ -1,0 +1,6 @@
+# FAHARI YETU HOTEL - Isiolo, Kenya
+# Robots.txt
+User-agent: *
+Allow: /
+# Sitemap location
+Sitemap: https://davidgichunge95-jpg.github.io/FAHARI-YETU-HOTEL/sitemap.xml
