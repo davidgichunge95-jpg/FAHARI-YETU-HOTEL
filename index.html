@@ -1,0 +1,1202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fahari Yetu Hotel | Book Your Stay</title>
+<meta name="description" content="Book comfortable and affordable accommodation at Fahari Yetu Hotel. Explore our single, double, deluxe, executive and presidential rooms.">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #e85d9e;
+  --brown: #70452f;
+  --sky: #70c9e8;
+  --black: #201b1d;
+  --white: #fff;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fff8fb;
+  color: var(--black);
+  scroll-behavior: smooth;
+}
+
+.navbar {
+  background: var(--brown);
+}
+
+.navbar-brand {
+  font-weight: bold;
+  color: white !important;
+  font-size: 23px;
+}
+
+.nav-link {
+  color: white !important;
+  margin: 0 7px;
+}
+
+.nav-link:hover {
+  color: var(--sky) !important;
+}
+
+.btn-pink {
+  background: var(--pink);
+  color: white;
+  border: none;
+}
+
+.btn-pink:hover {
+  background: #c93d80;
+  color: white;
+}
+
+.hero {
+  min-height: 570px;
+  background:
+    linear-gradient(rgba(25,15,20,.65), rgba(25,15,20,.65)),
+    url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=85") center/cover;
+  display: flex;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 6vw, 65px);
+  font-weight: 800;
+}
+
+.hero p {
+  font-size: 19px;
+}
+
+.section-title {
+  color: var(--brown);
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.room-card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #00000012;
+  transition: .3s;
+  height: 100%;
+}
+
+.room-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 10px 25px #00000020;
+}
+
+.room-card img {
+  height: 220px;
+  object-fit: cover;
+}
+
+.price {
+  color: var(--pink);
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.booking-section {
+  background: linear-gradient(135deg, #fff0f7, #e9f9ff);
+  padding: 65px 0;
+}
+
+.booking-box {
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 5px 25px #00000012;
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--brown);
+}
+
+.form-control, .form-select {
+  border-radius: 8px;
+  padding: 11px;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 .2rem #e85d9e25;
+}
+
+.calculator {
+  background: var(--brown);
+  color: white;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.total {
+  font-size: 30px;
+  font-weight: bold;
+  color: #ffb6dc;
+}
+
+.dashboard {
+  background: #f6f2f4;
+  padding: 65px 0;
+}
+
+.stat-card {
+  padding: 22px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 3px 15px #00000010;
+  height: 100%;
+}
+
+.stat-card i {
+  font-size: 28px;
+  color: var(--pink);
+}
+
+.stat-card h3 {
+  color: var(--brown);
+  font-weight: bold;
+}
+
+.table-responsive {
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.table th {
+  background: var(--brown);
+  color: white;
+  white-space: nowrap;
+}
+
+.badge-confirmed { background: #198754; }
+.badge-cancelled { background: #dc3545; }
+.badge-checked-in { background: #0d6efd; }
+.badge-checked-out { background: #6c757d; }
+
+footer {
+  background: var(--black);
+  color: white;
+  padding: 45px 0 20px;
+}
+
+footer a {
+  color: var(--sky);
+  text-decoration: none;
+}
+
+footer a:hover { color: var(--pink); }
+
+.whatsapp {
+  position: fixed;
+  bottom: 22px;
+  right: 20px;
+  background: #25d366;
+  color: white;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  z-index: 999;
+  text-decoration: none;
+  box-shadow: 0 3px 12px #0004;
+}
+
+@media(max-width:768px) {
+  .booking-box { padding: 18px; }
+  .hero { min-height: 450px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+<a class="navbar-brand" href="#home">
+<i class="bi bi-building"></i> FAHARI YETU HOTEL
+</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#rooms">Rooms</a></li>
+<li class="nav-item"><a class="nav-link" href="#booking">Book Now</a></li>
+<li class="nav-item"><a class="nav-link" href="#dashboard">Reservations</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container">
+<h1>WELCOME TO<br>FAHARI YETU HOTEL</h1>
+<p>Experience Comfort, Luxury and Exceptional Hospitality.</p>
+<a href="#booking" class="btn btn-pink btn-lg mt-3 px-5">Book Your Stay</a>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="py-5" id="about">
+<div class="container">
+<h2 class="section-title">ABOUT FAHARI YETU HOTEL</h2>
+<div class="row align-items-center g-4">
+<div class="col-md-6">
+<img class="img-fluid rounded-4 shadow"
+src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=80"
+alt="Hotel exterior">
+</div>
+<div class="col-md-6">
+<h3 class="text-dark">Your Comfort Is Our Priority</h3>
+<p>Welcome to Fahari Yetu Hotel, where comfort meets elegance. We offer quality accommodation, affordable room rates and excellent hospitality to make every stay memorable.</p>
+<p>Whether you are travelling for business, leisure or a family holiday, our rooms are designed to give you a peaceful and relaxing experience.</p>
+<ul>
+<li>Comfortable and spacious rooms</li>
+<li>Affordable accommodation</li>
+<li>Friendly customer service</li>
+<li>Breakfast services</li>
+<li>Peaceful and welcoming environment</li>
+</ul>
+<a href="#booking" class="btn btn-pink">Make a Reservation</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ROOMS -->
+<section class="py-5 bg-white" id="rooms">
+<div class="container">
+<h2 class="section-title">OUR ROOMS & SUITES</h2>
+<div class="row g-4">
+
+<div class="col-md-4 col-lg">
+<div class="card room-card">
+<img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=700&q=80" alt="Single room">
+<div class="card-body">
+<h5>Single Room</h5>
+<p>Comfortable accommodation for one guest.</p>
+<p class="price">KSh 2,000 <small class="text-muted fs-6">/ night</small></p>
+<button class="btn btn-pink w-100" onclick="chooseRoom('Single Room')">Book Now</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 col-lg">
+<div class="card room-card">
+<img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=700&q=80" alt="Double room">
+<div class="card-body">
+<h5>Double Room</h5>
+<p>Spacious accommodation for two guests.</p>
+<p class="price">KSh 3,500 <small class="text-muted fs-6">/ night</small></p>
+<button class="btn btn-pink w-100" onclick="chooseRoom('Double Room')">Book Now</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 col-lg">
+<div class="card room-card">
+<img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=700&q=80" alt="Deluxe room">
+<div class="card-body">
+<h5>Deluxe Room</h5>
+<p>Enjoy extra comfort and elegant interiors.</p>
+<p class="price">KSh 4,500 <small class="text-muted fs-6">/ night</small></p>
+<button class="btn btn-pink w-100" onclick="chooseRoom('Deluxe Room')">Book Now</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 col-lg">
+<div class="card room-card">
+<img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=700&q=80" alt="Executive room">
+<div class="card-body">
+<h5>Executive Room</h5>
+<p>Premium accommodation for business and leisure.</p>
+<p class="price">KSh 7,000 <small class="text-muted fs-6">/ night</small></p>
+<button class="btn btn-pink w-100" onclick="chooseRoom('Executive Room')">Book Now</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 col-lg">
+<div class="card room-card">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80" alt="Presidential suite">
+<div class="card-body">
+<h5>Presidential Suite</h5>
+<p>Experience exceptional luxury and exclusivity.</p>
+<p class="price">KSh 20,000 <small class="text-muted fs-6">/ night</small></p>
+<button class="btn btn-pink w-100" onclick="chooseRoom('Presidential Suite')">Book Now</button>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- BOOKING FORM -->
+<section class="booking-section" id="booking">
+<div class="container">
+<h2 class="section-title">HOTEL BOOKING & RESERVATION</h2>
+
+<div class="booking-box">
+<form id="bookingForm">
+
+<input type="hidden" id="editId">
+
+<h5 class="mb-3 text-dark"><i class="bi bi-person-circle"></i> Guest Information</h5>
+
+<div class="row g-3">
+<div class="col-md-6">
+<label class="form-label">Full Name *</label>
+<input type="text" class="form-control" id="fullName" placeholder="Enter full name" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Phone Number *</label>
+<input type="tel" class="form-control" id="phone" placeholder="e.g. 0712345678" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">National ID Number *</label>
+<input type="text" class="form-control" id="idNumber" placeholder="Enter ID number" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Email Address</label>
+<input type="email" class="form-control" id="email" placeholder="example@email.com">
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Number of Guests *</label>
+<input type="number" class="form-control" id="guests" min="1" value="1" required>
+</div>
+</div>
+
+<hr class="my-4">
+
+<h5 class="mb-3"><i class="bi bi-calendar-check"></i> Booking Information</h5>
+
+<div class="row g-3">
+
+<div class="col-md-6">
+<label class="form-label">Check-in Date *</label>
+<input type="date" class="form-control" id="checkin" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Check-out Date *</label>
+<input type="date" class="form-control" id="checkout" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Number of Nights</label>
+<input type="number" class="form-control" id="nights" readonly value="0">
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Room Type *</label>
+<select class="form-select" id="roomType" required>
+<option value="">Select Room Type</option>
+<option>Single Room</option>
+<option>Double Room</option>
+<option>Deluxe Room</option>
+<option>Executive Room</option>
+<option>Presidential Suite</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Number of Rooms *</label>
+<input type="number" class="form-control" id="numberRooms" min="1" value="1" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Available Room Numbers *</label>
+<select class="form-select" id="roomNumbers" multiple required size="4"></select>
+<small class="text-muted">Hold Ctrl (Windows) or Command (Mac) to select multiple rooms. Select the same number of rooms as requested above.</small>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Expected Arrival Time</label>
+<input type="time" class="form-control" id="arrivalTime">
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Booking Status</label>
+<select class="form-select" id="status">
+<option>Confirmed</option>
+<option>Cancelled</option>
+<option>Checked In</option>
+<option>Checked Out</option>
+</select>
+</div>
+</div>
+
+<hr class="my-4">
+
+<h5 class="mb-3"><i class="bi bi-stars"></i> Extra Services & Special Requests</h5>
+
+<div class="row g-3">
+<div class="col-md-4">
+<div class="form-check">
+<input class="form-check-input" type="checkbox" id="extraBed">
+<label class="form-check-label" for="extraBed">Extra Bed Required</label>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="form-check">
+<input class="form-check-input" type="checkbox" id="breakfast">
+<label class="form-check-label" for="breakfast">Breakfast Required</label>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="form-check">
+<input class="form-check-input" type="checkbox" id="lateCheckin">
+<label class="form-check-label" for="lateCheckin">Late Check-in (11:00 PM)</label>
+</div>
+</div>
+
+<div class="col-12">
+<label class="form-label">Other Special Requests</label>
+<textarea class="form-control" id="specialRequests" rows="3" placeholder="Write any additional requests here..."></textarea>
+</div>
+</div>
+
+<hr class="my-4">
+
+<h5 class="mb-3"><i class="bi bi-calculator"></i> Booking Price Calculator</h5>
+
+<div class="calculator">
+<div class="row g-3">
+<div class="col-md-6">
+<p>Room Type: <strong id="summaryRoom">Not selected</strong></p>
+<p>Price Per Night: <strong id="pricePerNight">KSh 0</strong></p>
+<p>Number of Rooms: <strong id="summaryRooms">1</strong></p>
+<p>Number of Nights: <strong id="summaryNights">0</strong></p>
+</div>
+
+<div class="col-md-6">
+<p>Accommodation Cost: <strong id="accommodationCost">KSh 0</strong></p>
+<p>Extra Services: <strong id="extraCost">KSh 0</strong></p>
+<p class="mb-1">GRAND TOTAL:</p>
+<div class="total" id="grandTotal">KSh 0</div>
+</div>
+</div>
+<small class="text-white-50">Extra bed: KSh 1,000 per night per room. Breakfast: KSh 500 per guest per night. These are example charges and can be changed.</small>
+</div>
+
+<div class="mt-4 d-flex gap-2 flex-wrap">
+<button type="submit" class="btn btn-pink btn-lg" id="saveButton">
+<i class="bi bi-check-circle"></i> Save Reservation
+</button>
+<button type="reset" class="btn btn-outline-secondary btn-lg" onclick="resetBooking()">
+Clear Form
+</button>
+</div>
+
+</form>
+</div>
+</div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section class="dashboard" id="dashboard">
+<div class="container">
+<h2 class="section-title">HOTEL ADMIN DASHBOARD</h2>
+
+<div class="alert alert-info">
+<i class="bi bi-info-circle"></i> Manage your hotel reservations, bookings and guest information below.
+</div>
+
+<div class="row g-3 mb-4">
+<div class="col-6 col-lg-2">
+<div class="stat-card">
+<i class="bi bi-journal-check"></i>
+<h3 id="totalBookings">0</h3>
+<p>Total Bookings</p>
+</div>
+</div>
+
+<div class="col-6 col-lg-2">
+<div class="stat-card">
+<i class="bi bi-check-circle"></i>
+<h3 id="confirmedBookings">0</h3>
+<p>Confirmed</p>
+</div>
+</div>
+
+<div class="col-6 col-lg-2">
+<div class="stat-card">
+<i class="bi bi-x-circle"></i>
+<h3 id="cancelledBookings">0</h3>
+<p>Cancelled</p>
+</div>
+</div>
+
+<div class="col-6 col-lg-2">
+<div class="stat-card">
+<i class="bi bi-person-check"></i>
+<h3 id="checkedIn">0</h3>
+<p>Checked In</p>
+</div>
+</div>
+
+<div class="col-6 col-lg-2">
+<div class="stat-card">
+<i class="bi bi-door-closed"></i>
+<h3 id="checkedOut">0</h3>
+<p>Checked Out</p>
+</div>
+</div>
+
+<div class="col-6 col-lg-2">
+<div class="stat-card">
+<i class="bi bi-cash-stack"></i>
+<h3 id="revenue">0</h3>
+<p>Revenue (KSh)</p>
+</div>
+</div>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+<input type="search" class="form-control" style="max-width:300px" id="searchBooking" placeholder="Search name, phone or ID...">
+
+<select class="form-select" style="max-width:200px" id="filterStatus">
+<option value="">All Statuses</option>
+<option>Confirmed</option>
+<option>Cancelled</option>
+<option>Checked In</option>
+<option>Checked Out</option>
+</select>
+
+<button class="btn btn-pink" onclick="renderBookings()">
+<i class="bi bi-search"></i> Search
+</button>
+</div>
+
+<div class="table-responsive">
+<table class="table table-bordered table-hover align-middle">
+<thead>
+<tr>
+<th>Reference</th>
+<th>Guest Name</th>
+<th>Phone</th>
+<th>Room Type</th>
+<th>Room Number(s)</th>
+<th>Rooms</th>
+<th>Check In</th>
+<th>Check Out</th>
+<th>Nights</th>
+<th>Total (KSh)</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="bookingTable">
+<tr><td colspan="12" class="text-center">No reservations yet.</td></tr>
+</tbody>
+</table>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="py-5 bg-white" id="contact">
+<div class="container">
+<h2 class="section-title">CONTACT US</h2>
+<div class="row text-center g-4">
+<div class="col-md-4">
+<i class="bi bi-telephone-fill fs-2 text-danger"></i>
+<h5 class="mt-2">Phone</h5>
+<p>+254 700 000 000</p>
+</div>
+<div class="col-md-4">
+<i class="bi bi-envelope-fill fs-2 text-danger"></i>
+<h5 class="mt-2">Email</h5>
+<p>info@fahariyetuhotel.com</p>
+</div>
+<div class="col-md-4">
+<i class="bi bi-geo-alt-fill fs-2 text-danger"></i>
+<h5 class="mt-2">Location</h5>
+<p>Kenya</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="row g-4">
+<div class="col-md-4">
+<h4>FAHARI YETU HOTEL</h4>
+<p>Experience comfort, luxury and exceptional hospitality. We look forward to welcoming you.</p>
+</div>
+
+<div class="col-md-4">
+<h5>Quick Links</h5>
+<p><a href="#home">Home</a></p>
+<p><a href="#about">About Us</a></p>
+<p><a href="#rooms">Our Rooms</a></p>
+<p><a href="#booking">Book Now</a></p>
+</div>
+
+<div class="col-md-4">
+<h5>Contact Information</h5>
+<p><i class="bi bi-telephone"></i> +254 700 000 000</p>
+<p><i class="bi bi-envelope"></i> info@fahariyetuhotel.com</p>
+</div>
+</div>
+<hr>
+<p class="text-center mb-0">© <span id="year"></span> FAHARI YETU HOTEL. All Rights Reserved.</p>
+</div>
+</footer>
+
+<a href="https://wa.me/254700000000" class="whatsapp" target="_blank" aria-label="WhatsApp">
+<i class="bi bi-whatsapp"></i>
+</a>
+
+<!-- RECEIPT MODAL -->
+<div class="modal fade" id="receiptModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">Booking Receipt</h5>
+<button class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body" id="receiptContent"></div>
+<div class="modal-footer">
+<button class="btn btn-pink" onclick="printReceipt()">Print Receipt</button>
+<button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+</div>
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// ROOM PRICES
+const prices = {
+  "Single Room": 2000,
+  "Double Room": 3500,
+  "Deluxe Room": 4500,
+  "Executive Room": 7000,
+  "Presidential Suite": 20000
+};
+
+// SAMPLE ROOM INVENTORY
+// Change these room numbers to match your actual hotel.
+const inventory = {
+  "Single Room": ["S101","S102","S103","S104","S105"],
+  "Double Room": ["D201","D202","D203","D204","D205"],
+  "Deluxe Room": ["DL301","DL302","DL303","DL304"],
+  "Executive Room": ["E401","E402","E403"],
+  "Presidential Suite": ["P501"]
+};
+
+const EXTRA_BED_PRICE = 1000;
+const BREAKFAST_PRICE = 500;
+
+let bookings = JSON.parse(localStorage.getItem("fahariBookings") || "[]");
+let currentReceipt = null;
+
+const $ = id => document.getElementById(id);
+
+$("year").textContent = new Date().getFullYear();
+
+// SAVE BOOKINGS
+function saveData() {
+  localStorage.setItem("fahariBookings", JSON.stringify(bookings));
+}
+
+// FORMAT CURRENCY
+function money(amount) {
+  return "KSh " + Number(amount).toLocaleString("en-KE");
+}
+
+// DATE AND NIGHT CALCULATION
+function calculateNights() {
+  const start = $("checkin").value;
+  const end = $("checkout").value;
+
+  if (!start || !end) {
+    $("nights").value = 0;
+    updateCalculator();
+    return;
+  }
+
+  const a = new Date(start + "T00:00:00");
+  const b = new Date(end + "T00:00:00");
+  const days = Math.round((b - a) / 86400000);
+
+  $("nights").value = days > 0 ? days : 0;
+
+  updateCalculator();
+  updateAvailableRooms();
+}
+
+// CALCULATE TOTAL PRICE
+function updateCalculator() {
+  const type = $("roomType").value;
+  const roomCount = Number($("numberRooms").value) || 0;
+  const nights = Number($("nights").value) || 0;
+  const guests = Number($("guests").value) || 0;
+
+  const rate = prices[type] || 0;
+  const accommodation = rate * roomCount * nights;
+
+  const extraBed = $("extraBed").checked
+    ? EXTRA_BED_PRICE * roomCount * nights : 0;
+
+  const breakfast = $("breakfast").checked
+    ? BREAKFAST_PRICE * guests * nights : 0;
+
+  const extras = extraBed + breakfast;
+
+  $("summaryRoom").textContent = type || "Not selected";
+  $("pricePerNight").textContent = money(rate);
+  $("summaryRooms").textContent = roomCount;
+  $("summaryNights").textContent = nights;
+  $("accommodationCost").textContent = money(accommodation);
+  $("extraCost").textContent = money(extras);
+  $("grandTotal").textContent = money(accommodation + extras);
+}
+
+// CHECK ROOM AVAILABILITY
+function isRoomBusy(room, start, end, excludeId = "") {
+  return bookings.some(b => {
+    if (b.id === excludeId) return false;
+    if (b.status === "Cancelled" || b.status === "Checked Out") return false;
+    if (!b.roomNumbers.includes(room)) return false;
+
+    // Overlapping date check
+    return start < b.checkout && end > b.checkin;
+  });
+}
+
+// UPDATE AVAILABLE ROOM LIST
+function updateAvailableRooms(selected = []) {
+  const type = $("roomType").value;
+  const start = $("checkin").value;
+  const end = $("checkout").value;
+  const editId = $("editId").value;
+
+  const select = $("roomNumbers");
+  select.innerHTML = "";
+
+  if (!type || !start || !end || end <= start) {
+    select.innerHTML = '<option disabled>Select a valid room type and dates first</option>';
+    return;
+  }
+
+  const available = (inventory[type] || []).filter(room =>
+    !isRoomBusy(room, start, end, editId)
+  );
+
+  available.forEach(room => {
+    const option = document.createElement("option");
+    option.value = room;
+    option.textContent = room;
+    option.selected = selected.includes(room);
+    select.appendChild(option);
+  });
+
+  if (!available.length) {
+    select.innerHTML = '<option disabled>No available rooms for these dates</option>';
+  }
+}
+
+// SELECT ROOM FROM ROOM CARD
+function chooseRoom(type) {
+  $("roomType").value = type;
+  updateAvailableRooms();
+  updateCalculator();
+  document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+}
+
+// GET SELECTED ROOM NUMBERS
+function selectedRooms() {
+  return Array.from($("roomNumbers").selectedOptions)
+    .map(option => option.value);
+}
+
+// FORM SUBMISSION
+$("bookingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const editId = $("editId").value;
+  const start = $("checkin").value;
+  const end = $("checkout").value;
+  const rooms = selectedRooms();
+  const roomCount = Number($("numberRooms").value);
+  const nights = Number($("nights").value);
+
+  if (new Date(start + "T00:00:00") < new Date(new Date().toDateString())) {
+    alert("Check-in date cannot be in the past.");
+    return;
+  }
+
+  if (!start || !end || end <= start || nights < 1) {
+    alert("Please enter valid check-in and check-out dates.");
+    return;
+  }
+
+  if (rooms.length !== roomCount) {
+    alert("Please select exactly " + roomCount + " available room(s).");
+    return;
+  }
+
+  if (new Set(rooms).size !== rooms.length) {
+    alert("Duplicate room numbers are not allowed.");
+    return;
+  }
+
+  for (const room of rooms) {
+    if (isRoomBusy(room, start, end, editId)) {
+      alert("Room " + room + " is already booked for these dates.");
+      updateAvailableRooms();
+      return;
+    }
+  }
+
+  const type = $("roomType").value;
+  const guests = Number($("guests").value);
+
+  if (!guests || guests < 1 || !type || !prices[type]) {
+    alert("Please provide valid guest and room details.");
+    return;
+  }
+
+  const accommodation = prices[type] * roomCount * nights;
+  const extraBed = $("extraBed").checked
+    ? EXTRA_BED_PRICE * roomCount * nights : 0;
+  const breakfast = $("breakfast").checked
+    ? BREAKFAST_PRICE * guests * nights : 0;
+
+  const total = accommodation + extraBed + breakfast;
+
+  const booking = {
+    id: editId || "FYH-" + Date.now().toString().slice(-8),
+    fullName: $("fullName").value.trim(),
+    phone: $("phone").value.trim(),
+    idNumber: $("idNumber").value.trim(),
+    email: $("email").value.trim(),
+    guests,
+    checkin: start,
+    checkout: end,
+    nights,
+    roomType: type,
+    roomNumbers: rooms,
+    numberRooms: roomCount,
+    arrivalTime: $("arrivalTime").value,
+    status: $("status").value,
+    extraBed: $("extraBed").checked,
+    breakfast: $("breakfast").checked,
+    lateCheckin: $("lateCheckin").checked,
+    specialRequests: $("specialRequests").value.trim(),
+    accommodation,
+    extraCost: extraBed + breakfast,
+    total,
+    createdAt: new Date().toISOString()
+  };
+
+  if (editId) {
+    const index = bookings.findIndex(b => b.id === editId);
+    if (index !== -1) bookings[index] = booking;
+  } else {
+    bookings.push(booking);
+  }
+
+  saveData();
+  renderBookings();
+
+  showReceipt(booking);
+
+  this.reset();
+  resetBooking();
+});
+
+// DASHBOARD STATISTICS AND TABLE
+function renderBookings() {
+  const search = $("searchBooking").value.toLowerCase();
+  const filter = $("filterStatus").value;
+
+  $("totalBookings").textContent = bookings.length;
+  $("confirmedBookings").textContent = bookings.filter(b => b.status === "Confirmed").length;
+  $("cancelledBookings").textContent = bookings.filter(b => b.status === "Cancelled").length;
+  $("checkedIn").textContent = bookings.filter(b => b.status === "Checked In").length;
+  $("checkedOut").textContent = bookings.filter(b => b.status === "Checked Out").length;
+
+  // Revenue counts confirmed, checked-in and checked-out bookings.
+  const revenue = bookings
+    .filter(b => ["Confirmed","Checked In","Checked Out"].includes(b.status))
+    .reduce((sum, b) => sum + Number(b.total), 0);
+
+  $("revenue").textContent = revenue.toLocaleString("en-KE");
+
+  const filtered = bookings.filter(b => {
+    const matchesSearch =
+      b.fullName.toLowerCase().includes(search) ||
+      b.phone.toLowerCase().includes(search) ||
+      b.idNumber.toLowerCase().includes(search);
+
+    const matchesStatus = !filter || b.status === filter;
+    return matchesSearch && matchesStatus;
+  });
+
+  const table = $("bookingTable");
+  table.innerHTML = "";
+
+  if (!filtered.length) {
+    table.innerHTML = '<tr><td colspan="12" class="text-center">No reservations found.</td></tr>';
+    return;
+  }
+
+  filtered.forEach(b => {
+    const tr = document.createElement("tr");
+    const badgeClass = {
+      "Confirmed":"badge-confirmed",
+      "Cancelled":"badge-cancelled",
+      "Checked In":"badge-checked-in",
+      "Checked Out":"badge-checked-out"
+    }[b.status];
+
+    const td = (value) => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      return cell;
+    };
+
+    tr.appendChild(td(b.id));
+    tr.appendChild(td(b.fullName));
+    tr.appendChild(td(b.phone));
+    tr.appendChild(td(b.roomType));
+    tr.appendChild(td(b.roomNumbers.join(", ")));
+    tr.appendChild(td(b.numberRooms));
+    tr.appendChild(td(b.checkin));
+    tr.appendChild(td(b.checkout));
+    tr.appendChild(td(b.nights));
+    tr.appendChild(td(Number(b.total).toLocaleString("en-KE")));
+
+    const statusCell = document.createElement("td");
+    const badge = document.createElement("span");
+    badge.className = "badge " + badgeClass;
+    badge.textContent = b.status;
+    statusCell.appendChild(badge);
+    tr.appendChild(statusCell);
+
+    const actionCell = document.createElement("td");
+    actionCell.className = "text-nowrap";
+
+    const actions = [
+      ["View","btn-info","view"],
+      ["Edit","btn-warning","edit"],
+      ["Delete","btn-danger","delete"]
+    ];
+
+    actions.forEach(([label, color, action]) => {
+      const button = document.createElement("button");
+      button.className = "btn btn-sm " + color + " me-1 mb-1";
+      button.textContent = label;
+      button.addEventListener("click", () => {
+        if (action === "view") showReceipt(b);
+        if (action === "edit") editBooking(b.id);
+        if (action === "delete") deleteBooking(b.id);
+      });
+      actionCell.appendChild(button);
+    });
+
+    tr.appendChild(actionCell);
+    table.appendChild(tr);
+  });
+}
+
+// EDIT RESERVATION
+function editBooking(id) {
+  const b = bookings.find(item => item.id === id);
+  if (!b) return;
+
+  $("editId").value = b.id;
+  $("fullName").value = b.fullName;
+  $("phone").value = b.phone;
+  $("idNumber").value = b.idNumber;
+  $("email").value = b.email;
+  $("guests").value = b.guests;
+  $("checkin").value = b.checkin;
+  $("checkout").value = b.checkout;
+  $("roomType").value = b.roomType;
+  $("numberRooms").value = b.numberRooms;
+  $("arrivalTime").value = b.arrivalTime || "";
+  $("status").value = b.status;
+  $("extraBed").checked = b.extraBed;
+  $("breakfast").checked = b.breakfast;
+  $("lateCheckin").checked = b.lateCheckin;
+  $("specialRequests").value = b.specialRequests;
+
+  calculateNights();
+  updateAvailableRooms(b.roomNumbers);
+  updateCalculator();
+
+  $("saveButton").innerHTML = '<i class="bi bi-pencil"></i> Update Reservation';
+
+  document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+}
+
+// DELETE RESERVATION
+function deleteBooking(id) {
+  if (!confirm("Are you sure you want to delete this reservation?")) return;
+
+  bookings = bookings.filter(b => b.id !== id);
+  saveData();
+  renderBookings();
+}
+
+// RECEIPT
+function showReceipt(b) {
+  currentReceipt = b;
+
+  const receipt = $("receiptContent");
+  receipt.innerHTML = "";
+
+  const title = document.createElement("h4");
+  title.textContent = "FAHARI YETU HOTEL";
+  title.className = "text-center mb-3";
+  receipt.appendChild(title);
+
+  const subtitle = document.createElement("p");
+  subtitle.textContent = "BOOKING CONFIRMATION RECEIPT";
+  subtitle.className = "text-center";
+  receipt.appendChild(subtitle);
+
+  const divider = document.createElement("hr");
+  receipt.appendChild(divider);
+
+  const details = [
+    ["Booking Reference", b.id],
+    ["Guest Name", b.fullName],
+    ["Phone Number", b.phone],
+    ["ID Number", b.idNumber],
+    ["Room Type", b.roomType],
+    ["Room Number(s)", b.roomNumbers.join(", ")],
+    ["Number of Guests", b.guests],
+    ["Number of Rooms", b.numberRooms],
+    ["Check-in", b.checkin],
+    ["Check-out", b.checkout],
+    ["Number of Nights", b.nights],
+    ["Accommodation", money(b.accommodation)],
+    ["Extra Services", money(b.extraCost)],
+    ["Total Amount", money(b.total)],
+    ["Status", b.status]
+  ];
+
+  details.forEach(([label, value]) => {
+    const p = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = label + ": ";
+    p.appendChild(strong);
+    p.appendChild(document.createTextNode(String(value)));
+    receipt.appendChild(p);
+  });
+
+  const thanks = document.createElement("p");
+  thanks.textContent = "Thank you for choosing Fahari Yetu Hotel!";
+  thanks.className = "text-center fw-bold mt-4";
+  receipt.appendChild(thanks);
+
+  bootstrap.Modal.getOrCreateInstance($("receiptModal")).show();
+}
+
+// PRINT RECEIPT
+function printReceipt() {
+  if (!currentReceipt) return;
+
+  const content = $("receiptContent").innerHTML;
+  const win = window.open("", "_blank");
+
+  if (!win) {
+    alert("Please allow pop-ups to print the receipt.");
+    return;
+  }
+
+  win.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>Fahari Yetu Hotel Receipt</title>
+      <style>
+        body {font-family:Arial;padding:30px;color:#333}
+        h4 {text-align:center;color:#70452f}
+        p {padding:4px 0;border-bottom:1px solid #eee}
+      </style>
+    </head>
+    <body>${content}</body>
+    </html>
+  `);
+
+  win.document.close();
+  win.onload = () => {
+    win.print();
+    win.close();
+  };
+}
+
+// RESET FORM
+function resetBooking() {
+  $("editId").value = "";
+  $("saveButton").innerHTML = '<i class="bi bi-check-circle"></i> Save Reservation';
+  $("nights").value = 0;
+  $("roomNumbers").innerHTML = "";
+  updateCalculator();
+}
+
+// AUTOMATIC EVENT LISTENERS
+["checkin","checkout"].forEach(id => {
+  $(id).addEventListener("change", calculateNights);
+});
+
+["roomType","numberRooms","guests","extraBed","breakfast"].forEach(id => {
+  $(id).addEventListener("change", () => {
+    updateCalculator();
+    if (id === "roomType" || id === "numberRooms") updateAvailableRooms();
+  });
+});
+
+$("searchBooking").addEventListener("input", renderBookings);
+$("filterStatus").addEventListener("change", renderBookings);
+
+// INITIALIZE
+renderBookings();
+updateCalculator();
+</script>
+
+</body>
+</html>
